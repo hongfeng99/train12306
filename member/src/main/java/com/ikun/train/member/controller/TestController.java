@@ -1,4 +1,4 @@
-package com.ikun.train;
+package com.ikun.train.member.controller;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -8,6 +8,6 @@ public class TestController {
 
     @GetMapping("/hello")
     public String hello() {
-        return "hello1233123";
+        return "hello1233122132133";
     }
 }
