@@ -3,6 +3,7 @@ package com.ikun.train.member.service;
 import cn.hutool.core.collection.CollUtil;
 import com.ikun.train.common.exception.BusinessException;
 import com.ikun.train.common.exception.BusinessExceptionEnum;
+import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.member.domain.Member;
 import com.ikun.train.member.domain.MemberExample;
 import com.ikun.train.member.mapper.MemberMapper;
@@ -35,7 +36,7 @@ public class MemberService {
 
         Member member = new Member();
         member.setMobile(mobile);
-        member.setId(System.currentTimeMillis());
+        member.setId(SnowUtil.getSnowflakeNextId());
 
         memberMapper.insert(member);
         return member.getId();
