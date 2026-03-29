@@ -1,7 +1,10 @@
 package com.ikun.train.common.exception;
 
 public enum BusinessExceptionEnum {
-    MEMBER_MOBILE_EXIST("手机号已注册");
+    MEMBER_MOBILE_EXIST("手机号已注册"),
+    MEMBER_MOBILE_NOT_EXIST("手机号未注册"),
+    MEMBER_LOGIN_CODE_WRONG("验证码错误");
+
 
     BusinessExceptionEnum(String desc) {
         this.desc = desc;
@@ -19,8 +22,10 @@ public enum BusinessExceptionEnum {
 
     @Override
     public String toString() {
-        return "BusinessExceptionEnum{" +
-                "desc='" + desc + '\'' +
-                "} " + super.toString();
+        final StringBuffer sb = new StringBuffer("BusinessExceptionEnum{");
+        sb.append("desc='").append(desc).append('\'');
+        sb.append('}');
+        return sb.toString();
     }
+
 }

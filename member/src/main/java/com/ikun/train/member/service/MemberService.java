@@ -1,14 +1,17 @@
 package com.ikun.train.member.service;
 
-import cn.hutool.core.collection.CollUtil;
+import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.util.ObjectUtil;
 import com.ikun.train.common.exception.BusinessException;
 import com.ikun.train.common.exception.BusinessExceptionEnum;
 import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.member.domain.Member;
 import com.ikun.train.member.domain.MemberExample;
 import com.ikun.train.member.mapper.MemberMapper;
+import com.ikun.train.member.req.MemberLoginReq;
 import com.ikun.train.member.req.MemberRegisterReq;
 import com.ikun.train.member.req.MemberSendCodeReq;
+import com.ikun.train.member.resp.MemberLoginResp;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,10 +36,8 @@ public class MemberService {
     public long register(MemberRegisterReq memberRegisterReq){
 
         String mobile = memberRegisterReq.getMobile();
-        MemberExample example = new MemberExample();
-        example.createCriteria().andMobileEqualTo(mobile);
-        List<Member> members = memberMapper.selectByExample(example);
-        if(CollUtil.isNotEmpty(members)){
+        Member memberDB = selectByMobile(mobile);
+        if(ObjectUtil.isNotNull(memberDB)){
             throw new BusinessException(BusinessExceptionEnum.MEMBER_MOBILE_EXIST);
         }
 
@@ -51,10 +52,9 @@ public class MemberService {
     public void sendCode(MemberSendCodeReq req){
 
         String mobile = req.getMobile();
-        MemberExample example = new MemberExample();
-        example.createCriteria().andMobileEqualTo(mobile);
-        List<Member> members = memberMapper.selectByExample(example);
-        if(CollUtil.isEmpty(members)){
+        Member memberDB = selectByMobile(mobile);
+
+        if(ObjectUtil.isNull(memberDB)){
             // 手机号未注册，注册表中插入一条记录
             LOG.info("手机号不存在");
             Member member = new Member();
@@ -76,6 +76,37 @@ public class MemberService {
 
         // 对接短信通道，发送短信
         LOG.info("对接短信通道");
+    }
+
+
+    public MemberLoginResp login(MemberLoginReq req){
+
+        String mobile = req.getMobile();
+        Member memberDB = selectByMobile(mobile);
+
+
+        if(ObjectUtil.isNull(memberDB)){
+            // 手机号未注册
+            throw new BusinessException(BusinessExceptionEnum.MEMBER_MOBILE_NOT_EXIST);
+        }
+
+        // 验证码错误，报错
+        if(!"9999".equals(req.getCode())){
+            throw new BusinessException(BusinessExceptionEnum.MEMBER_LOGIN_CODE_WRONG);
+        }
+
+        return BeanUtil.copyProperties(memberDB, MemberLoginResp.class);
+    }
+
+    private Member selectByMobile(String mobile) {
+        MemberExample example = new MemberExample();
+        example.createCriteria().andMobileEqualTo(mobile);
+        List<Member> members = memberMapper.selectByExample(example);
+        // 如果手机号不存在
+        if(ObjectUtil.isNull(members)){
+            return null;
+        }
+        return members.get(0);
     }
 
 }
