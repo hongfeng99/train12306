@@ -1,6 +1,11 @@
 package com.ikun.train.member.req;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class MemberRegisterReq {
+
+
+    @NotBlank(message = "手机号不能为空")
     String mobile;
 
     public String getMobile() {
