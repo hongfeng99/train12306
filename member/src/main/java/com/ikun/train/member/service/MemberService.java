@@ -8,13 +8,19 @@ import com.ikun.train.member.domain.Member;
 import com.ikun.train.member.domain.MemberExample;
 import com.ikun.train.member.mapper.MemberMapper;
 import com.ikun.train.member.req.MemberRegisterReq;
+import com.ikun.train.member.req.MemberSendCodeReq;
 import jakarta.annotation.Resource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class MemberService {
+
+    private static final Logger LOG = LoggerFactory.getLogger(MemberService.class);
+    private static final Logger log = LoggerFactory.getLogger(MemberService.class);
 
     @Resource
     private MemberMapper memberMapper;
@@ -40,6 +46,36 @@ public class MemberService {
 
         memberMapper.insert(member);
         return member.getId();
+    }
+
+    public void sendCode(MemberSendCodeReq req){
+
+        String mobile = req.getMobile();
+        MemberExample example = new MemberExample();
+        example.createCriteria().andMobileEqualTo(mobile);
+        List<Member> members = memberMapper.selectByExample(example);
+        if(CollUtil.isEmpty(members)){
+            // 手机号未注册，注册表中插入一条记录
+            LOG.info("手机号不存在");
+            Member member = new Member();
+            member.setMobile(mobile);
+            member.setId(SnowUtil.getSnowflakeNextId());
+            memberMapper.insert(member);
+        }else{
+            // 手机号已注册，无需插入记录
+            LOG.info("手机号存在");
+        }
+
+        // 生成验证码
+//        String code = RandomUtil.randomString(4);
+        String code = "9999";
+        LOG.info("生成短信验证码：{}",code);
+
+        // 保存短信记录表：手机号，验证码，有效期，是否已使用，业务类型，发送时间，使用时间
+        LOG.info("生成短信记录表");
+
+        // 对接短信通道，发送短信
+        LOG.info("对接短信通道");
     }
 
 }
