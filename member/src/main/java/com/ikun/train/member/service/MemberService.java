@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import com.ikun.train.member.domain.Member;
 import com.ikun.train.member.domain.MemberExample;
 import com.ikun.train.member.mapper.MemberMapper;
+import com.ikun.train.member.req.MemberRegisterReq;
 import jakarta.annotation.Resource;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +18,12 @@ public class MemberService {
 
     public Integer count(){
         return Math.toIntExact(memberMapper.countByExample(null));
+
     }
 
-    public long register(String mobile){
+    public long register(MemberRegisterReq memberRegisterReq){
 
+        String mobile = memberRegisterReq.getMobile();
         MemberExample example = new MemberExample();
         example.createCriteria().andMobileEqualTo(mobile);
         List<Member> members = memberMapper.selectByExample(example);
