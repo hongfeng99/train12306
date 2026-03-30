@@ -41,10 +41,14 @@
 import { defineComponent, reactive } from 'vue';
 import axios from 'axios';
 import {notification} from "ant-design-vue";
+import {useRouter} from "vue-router";
 
 export default defineComponent({
   name: "login-view",
   setup() {
+
+    const router = useRouter();
+
     const loginForm = reactive({
       mobile: '13966699999',
       code: '',
@@ -66,11 +70,14 @@ export default defineComponent({
       });
     };
 
+
+
     const login = () =>{
         axios.post("/member/member/login",loginForm).then(response => {
           let data = response.data;
           if(data.success) {
             notification.success({ description: '登录成功!'});
+            router.push({ path: '/' });
           }else {
             notification.error({ description: data.message });
           }
