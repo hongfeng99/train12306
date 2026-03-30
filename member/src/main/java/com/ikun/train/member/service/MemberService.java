@@ -1,6 +1,7 @@
 package com.ikun.train.member.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.ikun.train.common.exception.BusinessException;
 import com.ikun.train.common.exception.BusinessExceptionEnum;
@@ -103,7 +104,7 @@ public class MemberService {
         example.createCriteria().andMobileEqualTo(mobile);
         List<Member> members = memberMapper.selectByExample(example);
         // 如果手机号不存在
-        if(ObjectUtil.isNull(members)){
+        if(CollUtil.isEmpty(members)){
             return null;
         }
         return members.get(0);

@@ -49,15 +49,18 @@ export default defineComponent({
       mobile: '13966699999',
       code: '',
     });
+
     const onFinish = values => {
       console.log('Success:', values);
     };
+
     const onFinishFailed = errorInfo => {
       console.log('Failed:', errorInfo);
     };
+
     const sendCode = () => {
       axios.post("http://localhost:8000/member/member/send-code",{
-        mobile: loginForm.mobile,
+        mobile: loginForm.mobile
       }).then(response => {
         console.log(response);
       });
