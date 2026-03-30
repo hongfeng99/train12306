@@ -20,8 +20,12 @@ Content-Type: application/json
 ###
 
 POST http://localhost:8000/member/member/login
-Content-Type: application/x-www-form-urlencoded
+Content-Type: application/json
 
-mobile=12345612345&code=9999
+
+{
+  "mobile": "13966699999",
+  "code": "9999"
+}
 
 ###

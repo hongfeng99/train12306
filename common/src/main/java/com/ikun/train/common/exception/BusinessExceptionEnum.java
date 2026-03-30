@@ -2,7 +2,7 @@ package com.ikun.train.common.exception;
 
 public enum BusinessExceptionEnum {
     MEMBER_MOBILE_EXIST("手机号已注册"),
-    MEMBER_MOBILE_NOT_EXIST("手机号未注册"),
+    MEMBER_MOBILE_NOT_EXIST("请先获取验证码"),
     MEMBER_LOGIN_CODE_WRONG("验证码错误");
 
 
