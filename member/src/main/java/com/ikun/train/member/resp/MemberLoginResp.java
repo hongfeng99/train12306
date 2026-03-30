@@ -7,6 +7,8 @@ public class MemberLoginResp {
 
     private Long id;
 
+    private String token;
+
     public Long getId() {
         return id;
     }
@@ -15,13 +17,12 @@ public class MemberLoginResp {
         this.id = id;
     }
 
-    @Override
-    public String toString() {
-        final StringBuffer sb = new StringBuffer("MemberLoginResp{");
-        sb.append("mobile='").append(mobile).append('\'');
-        sb.append(", id=").append(id);
-        sb.append('}');
-        return sb.toString();
+    public String getToken() {
+        return token;
+    }
+
+    public void setToken(String token) {
+        this.token = token;
     }
 
     public String getMobile() {
@@ -30,6 +31,16 @@ public class MemberLoginResp {
 
     public void setMobile(String mobile) {
         this.mobile = mobile;
+    }
+
+    @Override
+    public String toString() {
+        final StringBuffer sb = new StringBuffer("MemberLoginResp{");
+        sb.append("mobile='").append(mobile).append('\'');
+        sb.append(", id=").append(id);
+        sb.append(", token='").append(token).append('\'');
+        sb.append('}');
+        return sb.toString();
     }
 
 }
