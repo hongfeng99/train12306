@@ -50,7 +50,7 @@ public class PassengerService {
             criteria.andMemberIdEqualTo(req.getMemberId());
         }
 
-        PageHelper.startPage(1,3);
+        PageHelper.startPage(req.getPage(),req.getSize());
         List<Passenger> passengerList = passengerMapper.selectByExample(passengerExample);
         return BeanUtil.copyToList(passengerList, PassengerQueryResp.class);
     }

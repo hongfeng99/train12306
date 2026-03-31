@@ -1,7 +1,8 @@
 package com.ikun.train.member.req;
 
+import com.ikun.train.common.req.PageReq;
 
-public class PassengerQueryReq {
+public class PassengerQueryReq extends PageReq {
 
 
     private Long memberId;
