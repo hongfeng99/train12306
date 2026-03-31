@@ -3,8 +3,7 @@ Content-Type: application/json
 token: {{token}}
 
 {
-  "memberId": "13966699999",
-  "name": "蔡徐坤test1",
+  "name": "蔡徐坤test2",
   "idCard": "13966699999",
   "type": "1"
 }
