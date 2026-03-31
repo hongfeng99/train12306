@@ -25,7 +25,6 @@ import java.util.List;
 public class MemberService {
 
     private static final Logger LOG = LoggerFactory.getLogger(MemberService.class);
-    private static final Logger log = LoggerFactory.getLogger(MemberService.class);
 
     @Resource
     private MemberMapper memberMapper;

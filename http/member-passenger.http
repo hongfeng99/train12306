@@ -1,0 +1,12 @@
+POST http://localhost:8001/member/passenger/save
+Content-Type: application/json
+
+
+{
+  "memberId": "13966699999",
+  "name": "蔡徐坤test1",
+  "idCard": "13966699999",
+  "type": "1"
+}
+
+###
