@@ -1,6 +1,5 @@
 package com.ikun.train.${module}.controller;
 
-import com.ikun.train.common.context.LoginMemberContext;
 import com.ikun.train.common.resp.CommonResp;
 import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.${module}.req.${Domain}QueryReq;
@@ -27,7 +26,6 @@ public class ${Domain}Controller {
     @GetMapping("/query-list")
     public CommonResp<PageResp<${Domain}QueryResp>> queryList(@Valid ${Domain}QueryReq req) {
 
-        req.setMemberId(LoginMemberContext.getId());
         PageResp<${Domain}QueryResp> pageResp = ${domain}Service.queryList(req);
         return new CommonResp<>(pageResp);
     }
