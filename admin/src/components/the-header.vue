@@ -1,8 +1,9 @@
 <template>
   <a-layout-header class="header">
-    <div class="logo"/>
-    <div style="float: right;color: white">
-      欢迎使用管理控台
+    <div class="logo">
+      <router-link to="/welcome" style="color: white; font-size: 18px">
+        ikun12306
+      </router-link>
     </div>
     <a-menu
         v-model:selectedKeys="selectedKeys"
@@ -50,5 +51,11 @@ export default defineComponent({
 </script>
 
 <style scoped>
-
+.logo {
+  float: left;
+  height: 31px;
+  width: 150px;
+  color: white;
+  font-size: 20px;
+}
 </style>
