@@ -1,4 +1,4 @@
-package com.ikun.train.business.controller;
+package com.ikun.train.business.controller.admin;
 
 import com.ikun.train.common.resp.CommonResp;
 import com.ikun.train.common.resp.PageResp;
@@ -11,8 +11,8 @@ import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/station")
-public class StationController {
+@RequestMapping("/admin/station")
+public class StationAdminController {
 
     @Resource
     private StationService stationService;
