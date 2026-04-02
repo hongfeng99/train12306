@@ -1,3 +1,4 @@
+/*
 package com.ikun.train.batch.job;
 
 import org.springframework.scheduling.annotation.EnableScheduling;
@@ -6,10 +7,12 @@ import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
 
+*/
 /*
     适合单体应用，不适合集群
     不能实时更改定时任务和策略
- */
+ *//*
+
 @Component
 @EnableScheduling
 public class SpringBootTestJob {
@@ -21,3 +24,4 @@ public class SpringBootTestJob {
         System.out.println(now);
     }
 }
+*/
