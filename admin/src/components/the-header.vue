@@ -19,7 +19,7 @@
       </a-menu-item>
       <a-menu-item key="/about">
         <router-link to="/about">
-          <coffee-outlined/> &nbsp;关于
+          <user-outlined /> &nbsp;关于
         </router-link>
       </a-menu-item>
 
