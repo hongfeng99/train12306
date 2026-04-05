@@ -1,11 +1,11 @@
 package com.ikun.train.business.controller.admin;
 
-import com.ikun.train.common.resp.CommonResp;
-import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.business.req.DailyTrainQueryReq;
 import com.ikun.train.business.req.DailyTrainSaveReq;
 import com.ikun.train.business.resp.DailyTrainQueryResp;
 import com.ikun.train.business.service.DailyTrainService;
+import com.ikun.train.common.resp.CommonResp;
+import com.ikun.train.common.resp.PageResp;
 import jakarta.annotation.Resource;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
@@ -36,5 +36,11 @@ public class DailyTrainAdminController {
         dailyTrainService.delete(id);
         return new CommonResp<>();
     }
+/*
+    @GetMapping("/queryByDateOrCode")
+    public CommonResp<List<DailyTrainQueryResp>> queryByDateOrCode(@Valid DailyTrainQueryReq req) {
+        List<DailyTrainQueryResp> resp = dailyTrainService.queryByDateOrCode(req);
+        return new CommonResp<>(resp);
+    }*/
 
 }

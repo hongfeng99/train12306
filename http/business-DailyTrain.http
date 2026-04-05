@@ -1,0 +1,6 @@
+GET http://localhost:8000/business/admin/daily-train/query-list?date=2026-04-06&code=G7255&page=1&size=3
+Accept: application/json
+
+###
+
+

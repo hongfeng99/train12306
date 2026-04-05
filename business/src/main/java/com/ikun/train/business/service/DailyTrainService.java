@@ -52,6 +52,12 @@ public class DailyTrainService {
         DailyTrainExample dailyTrainExample = new DailyTrainExample();
         dailyTrainExample.setOrderByClause("id desc");
         DailyTrainExample.Criteria criteria = dailyTrainExample.createCriteria();
+        if(ObjectUtil.isNotNull(req.getDate())){
+            criteria.andDateEqualTo(req.getDate());
+        }
+        if(ObjectUtil.isNotNull(req.getCode())){
+            criteria.andCodeEqualTo(req.getCode());
+        }
 
         LOG.info("查询页码：{}", req.getPage());
         LOG.info("每页条数：{}", req.getSize());
@@ -74,5 +80,23 @@ public class DailyTrainService {
     public void delete(Long id){
         dailyTrainMapper.deleteByPrimaryKey(id);
     }
+
+
+   /* public List<DailyTrainQueryResp> queryByDateOrCode(DailyTrainQueryReq req) {
+        DailyTrainExample dailyTrainExample = new DailyTrainExample();
+        DailyTrainExample.Criteria criteria = dailyTrainExample.createCriteria();
+        if(ObjectUtil.isNotNull(req.getDate())){
+            criteria.andDateEqualTo(req.getDate());
+        }
+        if(ObjectUtil.isNotNull(req.getCode())){
+            criteria.andCodeEqualTo(req.getCode());
+        }
+
+        PageHelper.startPage(req.getPage(),req.getSize());
+        List<DailyTrain> dailyTrainList = dailyTrainMapper.selectByExample(dailyTrainExample);
+        List<DailyTrainQueryResp> dailyTrainQueryResps = BeanUtil.copyToList(dailyTrainList, DailyTrainQueryResp.class);
+        return dailyTrainQueryResps;
+
+    }*/
 
 }
