@@ -94,7 +94,9 @@ public class DailyTrainSeatService {
 
         // 删除该车次当日的座位数据
         DailyTrainSeatExample dailyTrainSeatExample = new DailyTrainSeatExample();
-        dailyTrainSeatExample.createCriteria().andTrainCodeEqualTo(trainCode);
+        dailyTrainSeatExample.setOrderByClause("date desc, train_code asc, carriage asc");
+        dailyTrainSeatExample.createCriteria().andTrainCodeEqualTo(trainCode)
+                .andDateEqualTo(date);
         dailyTrainSeatMapper.deleteByExample(dailyTrainSeatExample);
 
         // 生成该车次当日的座位数据
