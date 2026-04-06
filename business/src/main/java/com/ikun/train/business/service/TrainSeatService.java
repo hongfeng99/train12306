@@ -11,7 +11,6 @@ import com.ikun.train.business.domain.TrainCarriage;
 import com.ikun.train.business.domain.TrainSeat;
 import com.ikun.train.business.domain.TrainSeatExample;
 import com.ikun.train.business.enums.SeatColEnum;
-import com.ikun.train.business.mapper.TrainCarriageMapper;
 import com.ikun.train.business.mapper.TrainSeatMapper;
 import com.ikun.train.business.req.TrainSeatQueryReq;
 import com.ikun.train.business.req.TrainSeatSaveReq;
@@ -129,7 +128,13 @@ public class TrainSeatService {
         }
     }
 
+    public List<TrainSeat> selectByTrainCode(String trainCode){
+        TrainSeatExample trainSeatExample = new TrainSeatExample();
+        trainSeatExample.setOrderByClause(" `id` asc");
+        trainSeatExample.createCriteria().andTrainCodeEqualTo(trainCode);
+        return trainSeatMapper.selectByExample(trainSeatExample);
 
+    }
 
 
 }
