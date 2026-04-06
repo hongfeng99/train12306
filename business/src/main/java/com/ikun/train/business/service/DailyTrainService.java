@@ -41,6 +41,8 @@ public class DailyTrainService {
     private TrainService trainService;
     @Autowired
     private DailyTrainStationService dailyTrainStationService;
+    @Autowired
+    private DailyTrainCarriageService dailyTrainCarriageService;
 
     public void save(DailyTrainSaveReq req){
 
@@ -122,24 +124,10 @@ public class DailyTrainService {
         dailyTrainStationService.genDaily(date, train.getCode());
         LOG.info("结束生成日期为【{}】，车次为【{}】的车站信息", DateUtil.formatDate(date),train.getCode());
 
+        // 生成该车次当日的车厢数据
+        dailyTrainCarriageService.genDaily(date,train.getCode());
+        LOG.info("开始生成日期为【{}】，车次为【{}】的车厢数据",DateUtil.formatDate(date),train.getCode());
+
     }
-
-
-   /* public List<DailyTrainQueryResp> queryByDateOrCode(DailyTrainQueryReq req) {
-        DailyTrainExample dailyTrainExample = new DailyTrainExample();
-        DailyTrainExample.Criteria criteria = dailyTrainExample.createCriteria();
-        if(ObjectUtil.isNotNull(req.getDate())){
-            criteria.andDateEqualTo(req.getDate());
-        }
-        if(ObjectUtil.isNotNull(req.getCode())){
-            criteria.andCodeEqualTo(req.getCode());
-        }
-
-        PageHelper.startPage(req.getPage(),req.getSize());
-        List<DailyTrain> dailyTrainList = dailyTrainMapper.selectByExample(dailyTrainExample);
-        List<DailyTrainQueryResp> dailyTrainQueryResps = BeanUtil.copyToList(dailyTrainList, DailyTrainQueryResp.class);
-        return dailyTrainQueryResps;
-
-    }*/
 
 }
