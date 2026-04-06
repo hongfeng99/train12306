@@ -1,25 +1,28 @@
 package com.ikun.train.business.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
-import com.ikun.train.common.resp.PageResp;
-import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.business.domain.DailyTrainStation;
 import com.ikun.train.business.domain.DailyTrainStationExample;
+import com.ikun.train.business.domain.TrainStation;
 import com.ikun.train.business.mapper.DailyTrainStationMapper;
 import com.ikun.train.business.req.DailyTrainStationQueryReq;
 import com.ikun.train.business.req.DailyTrainStationSaveReq;
 import com.ikun.train.business.resp.DailyTrainStationQueryResp;
+import com.ikun.train.common.resp.PageResp;
+import com.ikun.train.common.util.SnowUtil;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -32,6 +35,8 @@ public class DailyTrainStationService {
 
     @Autowired
     private PageHelperProperties pageHelperProperties;
+    @Autowired
+    private TrainStationService trainStationService;
 
     public void save(DailyTrainStationSaveReq req){
 
@@ -82,4 +87,29 @@ public class DailyTrainStationService {
         dailyTrainStationMapper.deleteByPrimaryKey(id);
     }
 
+    public void genDaily(Date date, String trainCode){
+
+        // 删除该车次当日车站数据
+        DateTime now = DateTime.now();
+        DailyTrainStationExample dailyTrainStationExample = new DailyTrainStationExample();
+        dailyTrainStationExample.createCriteria().andDateEqualTo(date).andTrainCodeEqualTo(trainCode);
+        dailyTrainStationMapper.deleteByExample(dailyTrainStationExample);
+
+        // 查出该车次的所有车站信息
+        List<TrainStation> trainStations = trainStationService.selectByTrainCode(trainCode);
+        if(CollUtil.isEmpty(trainStations)){
+            LOG.info("该日期的车次无车站基础信息，结束");
+            return;
+        }
+
+        List<DailyTrainStation> dailyTrainStations = BeanUtil.copyToList(trainStations, DailyTrainStation.class);
+        for(DailyTrainStation dailyTrainStation : dailyTrainStations){
+            dailyTrainStation.setUpdateTime(now);
+            dailyTrainStation.setCreateTime(now);
+            dailyTrainStation.setDate(date);
+            dailyTrainStation.setId(SnowUtil.getSnowflakeNextId());
+            dailyTrainStationMapper.insert(dailyTrainStation);
+        }
+
+    }
 }

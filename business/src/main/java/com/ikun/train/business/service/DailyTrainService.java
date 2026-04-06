@@ -3,6 +3,7 @@ package com.ikun.train.business.service;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
@@ -38,6 +39,8 @@ public class DailyTrainService {
 
     @Resource
     private TrainService trainService;
+    @Autowired
+    private DailyTrainStationService dailyTrainStationService;
 
     public void save(DailyTrainSaveReq req){
 
@@ -114,6 +117,11 @@ public class DailyTrainService {
         dailyTrain.setUpdateTime(now);
         dailyTrain.setId(SnowUtil.getSnowflakeNextId());
         dailyTrainMapper.insert(dailyTrain);
+
+        // 生成该车次当日数据
+        dailyTrainStationService.genDaily(date, train.getCode());
+        LOG.info("结束生成日期为【{}】，车次为【{}】的车站信息", DateUtil.formatDate(date),train.getCode());
+
     }
 
 
