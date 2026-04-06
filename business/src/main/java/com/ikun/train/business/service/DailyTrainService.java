@@ -1,25 +1,28 @@
 package com.ikun.train.business.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
-import com.ikun.train.common.resp.PageResp;
-import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.business.domain.DailyTrain;
 import com.ikun.train.business.domain.DailyTrainExample;
+import com.ikun.train.business.domain.Train;
 import com.ikun.train.business.mapper.DailyTrainMapper;
 import com.ikun.train.business.req.DailyTrainQueryReq;
 import com.ikun.train.business.req.DailyTrainSaveReq;
 import com.ikun.train.business.resp.DailyTrainQueryResp;
+import com.ikun.train.common.resp.PageResp;
+import com.ikun.train.common.util.SnowUtil;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -32,6 +35,9 @@ public class DailyTrainService {
 
     @Autowired
     private PageHelperProperties pageHelperProperties;
+
+    @Resource
+    private TrainService trainService;
 
     public void save(DailyTrainSaveReq req){
 
@@ -79,6 +85,35 @@ public class DailyTrainService {
 
     public void delete(Long id){
         dailyTrainMapper.deleteByPrimaryKey(id);
+    }
+
+    public void genDaily(Date date) {
+        List<Train> list = trainService.selectAll();
+        if(CollUtil.isEmpty(list)){
+            LOG.info("没有车次可生成");
+            return;
+        }
+        for(Train train : list){
+            genDailyTrain(date, train);
+        }
+
+
+    }
+
+    private void genDailyTrain(Date date, Train train) {
+        // 先删除当日全部每日车次数据
+        DailyTrainExample dailyTrainExample = new DailyTrainExample();
+        dailyTrainExample.createCriteria().andCodeEqualTo(train.getCode())
+                .andDateEqualTo(date);
+        dailyTrainMapper.deleteByExample(dailyTrainExample);
+        // 再生成当日全部每日车次数据
+        DateTime now = DateTime.now();
+        DailyTrain dailyTrain = BeanUtil.copyProperties(train, DailyTrain.class);
+        dailyTrain.setDate(date);
+        dailyTrain.setCreateTime(now);
+        dailyTrain.setUpdateTime(now);
+        dailyTrain.setId(SnowUtil.getSnowflakeNextId());
+        dailyTrainMapper.insert(dailyTrain);
     }
 
 
