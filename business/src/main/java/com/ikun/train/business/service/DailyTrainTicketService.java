@@ -1,11 +1,14 @@
 package com.ikun.train.business.service;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateTime;
+import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
+import com.ikun.train.business.domain.TrainStation;
 import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.business.domain.DailyTrainTicket;
@@ -19,7 +22,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -32,6 +38,9 @@ public class DailyTrainTicketService {
 
     @Autowired
     private PageHelperProperties pageHelperProperties;
+
+    @Autowired
+    private TrainStationService trainStationService;
 
     public void save(DailyTrainTicketSaveReq req){
 
@@ -75,4 +84,58 @@ public class DailyTrainTicketService {
         dailyTrainTicketMapper.deleteByPrimaryKey(id);
     }
 
+
+    @Transactional
+    public void genDaily(Date date, String trainCode){
+        LOG.info("开始生成日期为【{}】，车次为【{}】的车票信息", DateUtil.formatDate(date),trainCode);
+
+        // 删除该车次当日车票数据
+        DailyTrainTicketExample dailyTrainTicketExample = new DailyTrainTicketExample();
+        dailyTrainTicketExample.createCriteria()
+                .andTrainCodeEqualTo(trainCode)
+                .andDateEqualTo(date);
+        dailyTrainTicketMapper.deleteByExample(dailyTrainTicketExample);
+
+        // 查出该车次的所有车站信息
+        List<TrainStation> trainStations = trainStationService.selectByTrainCode(trainCode);
+        if(CollUtil.isEmpty(trainStations)){
+            LOG.info("该日期的车次无车站基础信息，结束");
+            return;
+        }
+
+        DateTime now = DateTime.now();
+        for(int i=0;i<trainStations.size();i++){
+            TrainStation trainStationStart = trainStations.get(i);
+
+            for(int j=i+1;j<trainStations.size();j++){
+                TrainStation trainStationEnd = trainStations.get(j);
+                DailyTrainTicket dailyTrainTicket = new DailyTrainTicket();
+
+                dailyTrainTicket.setId(SnowUtil.getSnowflakeNextId());
+                dailyTrainTicket.setDate(date);
+                dailyTrainTicket.setTrainCode(trainCode);
+                dailyTrainTicket.setStart(trainStationStart.getName());
+                dailyTrainTicket.setStartPinyin(trainStationStart.getNamePinyin());
+                dailyTrainTicket.setStartTime(trainStationStart.getOutTime());
+                dailyTrainTicket.setStartIndex(trainStationStart.getIndex());
+                dailyTrainTicket.setEnd(trainStationEnd.getName());
+                dailyTrainTicket.setEndPinyin(trainStationEnd.getNamePinyin());
+                dailyTrainTicket.setEndTime(trainStationEnd.getInTime());
+                dailyTrainTicket.setEndIndex(trainStationEnd.getIndex());
+                dailyTrainTicket.setYdz(0);
+                dailyTrainTicket.setYdzPrice(BigDecimal.ZERO);
+                dailyTrainTicket.setEdz(0);
+                dailyTrainTicket.setEdzPrice(BigDecimal.ZERO);
+                dailyTrainTicket.setRw(0);
+                dailyTrainTicket.setRwPrice(BigDecimal.ZERO);
+                dailyTrainTicket.setYw(0);
+                dailyTrainTicket.setYwPrice(BigDecimal.ZERO);
+                dailyTrainTicket.setCreateTime(now);
+                dailyTrainTicket.setUpdateTime(now);
+                dailyTrainTicketMapper.insert(dailyTrainTicket);
+
+            }
+        }
+
+    }
 }

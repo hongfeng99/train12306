@@ -22,6 +22,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Date;
 import java.util.List;
@@ -45,6 +46,10 @@ public class DailyTrainService {
     private DailyTrainCarriageService dailyTrainCarriageService;
     @Autowired
     private DailyTrainSeatService dailyTrainSeatService;
+    @Autowired
+    private DailyTrainTicketService dailyTrainTicketService;
+
+
     public void save(DailyTrainSaveReq req){
 
         DateTime now = DateTime.now();
@@ -106,7 +111,8 @@ public class DailyTrainService {
 
     }
 
-    private void genDailyTrain(Date date, Train train) {
+    @Transactional
+    protected void genDailyTrain(Date date, Train train) {
         // 先删除当日全部每日车次数据
         DailyTrainExample dailyTrainExample = new DailyTrainExample();
         dailyTrainExample.createCriteria().andCodeEqualTo(train.getCode())
@@ -131,6 +137,10 @@ public class DailyTrainService {
 
         // 生成该车次当日的车座数据
         dailyTrainSeatService.genDaily(date,train.getCode());
+        LOG.info("开始生成日期为【{}】，车次为【{}】的车座数据",DateUtil.formatDate(date),train.getCode());
+
+        // 生成该车次当日的车票数据
+        dailyTrainTicketService.genDaily(date,train.getCode());
         LOG.info("开始生成日期为【{}】，车次为【{}】的车座数据",DateUtil.formatDate(date),train.getCode());
 
     }
