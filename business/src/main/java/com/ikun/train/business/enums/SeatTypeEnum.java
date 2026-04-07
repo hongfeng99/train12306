@@ -8,8 +8,8 @@ import java.util.List;
 
 public enum SeatTypeEnum {
 
-    YDZ("1", "一等座", new BigDecimal("0.4")),
-    EDZ("2", "二等座", new BigDecimal("0.3")),
+    YDZ("1", "一等座", new BigDecimal("0.8")),
+    EDZ("2", "二等座", new BigDecimal("0.6")),
     RW("3", "软卧", new BigDecimal("0.6")),
     YW("4", "硬卧", new BigDecimal("0.5"));
 
