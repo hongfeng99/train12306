@@ -9,7 +9,7 @@ import com.alibaba.fastjson.JSON;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
-import com.ikun.train.business.domain.DailyTrainTicket;
+import com.ikun.train.business.domain.*;
 import com.ikun.train.business.enums.ConfirmOrderStatusEnum;
 import com.ikun.train.business.enums.SeatColEnum;
 import com.ikun.train.business.enums.SeatTypeEnum;
@@ -19,8 +19,6 @@ import com.ikun.train.common.exception.BusinessException;
 import com.ikun.train.common.exception.BusinessExceptionEnum;
 import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.common.util.SnowUtil;
-import com.ikun.train.business.domain.ConfirmOrder;
-import com.ikun.train.business.domain.ConfirmOrderExample;
 import com.ikun.train.business.mapper.ConfirmOrderMapper;
 import com.ikun.train.business.req.ConfirmOrderQueryReq;
 import com.ikun.train.business.req.ConfirmOrderDoReq;
@@ -48,6 +46,11 @@ public class ConfirmOrderService {
 
     @Resource
     private  DailyTrainTicketService dailyTrainTicketService;
+
+    @Resource
+    private DailyTrainCarriageService dailyTrainCarriageService;
+    @Resource
+    private DailyTrainSeatService dailyTrainSeatService;
 
     public void save(ConfirmOrderDoReq req){
 
@@ -162,9 +165,22 @@ public class ConfirmOrderService {
             }
             LOG.info("计算得到所有座位的相对第一个座位的偏移值：{}",offsetList);
 
+            getSeat(date,
+                    trainCode,
+                    ticketReq0.getSeatTypeCode(),
+                    ticketReq0.getSeat().split("")[0], // 从A1得到A
+                    offsetList);
+
         }else{
             LOG.info("本次购票没有选座");
-
+            for(ConfirmOrderTicketReq ticketReq: tickets){
+                getSeat(date,
+                        trainCode,
+                        ticketReq.getSeatTypeCode(),
+                        null,
+                        null
+                );
+            }
         }
 
 
@@ -182,6 +198,29 @@ public class ConfirmOrderService {
         // 为会员增加购票记录
         // 更新确认订单为成功
     }
+
+    private void getSeat(Date date, String trainCode, String seatType,
+                         String column, List<Integer> offsetList){
+        List<DailyTrainCarriage> carriageList = dailyTrainCarriageService
+                .selectBySeatType(date, trainCode, seatType);
+        LOG.info("共查出{}个符合条件的车厢",carriageList.size());
+
+        // 一个车箱一个车箱地获取座位数据
+        for(DailyTrainCarriage dailyTrainCarriage: carriageList){
+            LOG.info("开始从{}车厢选座",dailyTrainCarriage.getIndex());
+            List<DailyTrainSeat> seatList = dailyTrainSeatService
+                    .selectByCarriage(date, trainCode, dailyTrainCarriage.getIndex());
+
+            LOG.info("车厢{}的座位数为{}",dailyTrainCarriage.getIndex(),seatList.size());
+
+
+        }
+
+
+
+    }
+
+
     private static void reduceTickets(ConfirmOrderDoReq req, DailyTrainTicket dailyTrainTicket) {
         for(ConfirmOrderTicketReq ticketReq: req.getTickets()){
             String seatTypeCode = ticketReq.getSeatTypeCode();
