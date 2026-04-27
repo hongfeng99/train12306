@@ -8,8 +8,8 @@ import {defineComponent} from "vue";
 export default defineComponent({
   name: "order-view",
   setup(){
-    const dailyTrainTicket = SessionStorage.get("dailyTrainTicket") || {}
-    console.log("下单车票信息"+dailyTrainTicket);
+    const dailyTrainTicket = SessionStorage.get(SESSION_ORDER) || {}
+    console.log("下单车票信息",dailyTrainTicket);
     return{
       dailyTrainTicket
     }

@@ -181,6 +181,11 @@ export default defineComponent({
           size: pagination.value.pageSize
         };
       }
+
+      // 保存查询参数
+      SessionStorage.set(SESSION_TICKET_PARAMS,params.value);
+
+
       loading.value = true;
       axios.get("/business/daily-train-ticket/query-list", {
         params: {
@@ -221,15 +226,19 @@ export default defineComponent({
     };
 
     const toOrder = (record) => {
-      SessionStorage.set("dailyTrainTicket",record)
+      SessionStorage.set(SESSION_ORDER,record)
       router.push("/order")
     }
 
-    onMounted(() => {/*
-      handleQuery({
-        page: 1,
-        size: pagination.value.pageSize
-      });*/
+    onMounted(() => {
+      // "||{}" 是常用技巧，可以避免空指针异常
+      params.value = SessionStorage.get(SESSION_TICKET_PARAMS) ||{};
+      if(Tool.isNotEmpty(params.value)){
+        handleQuery({
+          page: 1,
+          size: pagination.value.pageSize
+        });
+      }
     });
 
     return {
