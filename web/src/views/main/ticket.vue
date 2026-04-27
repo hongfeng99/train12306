@@ -5,7 +5,7 @@
       <station-select-view v-model="params.start" width="200px"></station-select-view>
       <station-select-view v-model="params.end" width="200px"></station-select-view>
       <a-button type="primary" @click="handleQuery()">查找</a-button>
-      
+
     </a-space>
   </p>
   <a-table :dataSource="dailyTrainTickets"
@@ -15,17 +15,18 @@
            :loading="loading">
     <template #bodyCell="{ column, record }">
       <template v-if="column.dataIndex === 'operation'">
+        <a-button type="primary" @click="toOrder(record)">预定</a-button>
       </template>
       <template v-else-if="column.dataIndex === 'station'">
-        {{record.start}}<br/>
-        {{record.end}}
+        {{ record.start }}<br/>
+        {{ record.end }}
       </template>
       <template v-else-if="column.dataIndex === 'time'">
-        {{record.startTime}}<br/>
-        {{record.endTime}}
+        {{ record.startTime }}<br/>
+        {{ record.endTime }}
       </template>
       <template v-else-if="column.dataIndex === 'duration'">
-        {{calDuration(record.startTime, record.endTime)}}<br/>
+        {{ calDuration(record.startTime, record.endTime) }}<br/>
         <div v-if="record.startTime.replaceAll(':', '') >= record.endTime.replaceAll(':', '')">
           次日到达
         </div>
@@ -35,8 +36,8 @@
       </template>
       <template v-else-if="column.dataIndex === 'ydz'">
         <div v-if="record.ydz >= 0">
-          {{record.ydz}}<br/>
-          {{record.ydzPrice}}￥
+          {{ record.ydz }}<br/>
+          {{ record.ydzPrice }}￥
         </div>
         <div v-else>
           --
@@ -44,8 +45,8 @@
       </template>
       <template v-else-if="column.dataIndex === 'edz'">
         <div v-if="record.edz >= 0">
-          {{record.edz}}<br/>
-          {{record.edzPrice}}￥
+          {{ record.edz }}<br/>
+          {{ record.edzPrice }}￥
         </div>
         <div v-else>
           --
@@ -53,8 +54,8 @@
       </template>
       <template v-else-if="column.dataIndex === 'rw'">
         <div v-if="record.rw >= 0">
-          {{record.rw}}<br/>
-          {{record.rwPrice}}￥
+          {{ record.rw }}<br/>
+          {{ record.rwPrice }}￥
         </div>
         <div v-else>
           --
@@ -62,28 +63,27 @@
       </template>
       <template v-else-if="column.dataIndex === 'yw'">
         <div v-if="record.yw >= 0">
-          {{record.yw}}<br/>
-          {{record.ywPrice}}￥
+          {{ record.yw }}<br/>
+          {{ record.ywPrice }}￥
         </div>
         <div v-else>
           --
         </div>
       </template>
-
     </template>
   </a-table>
 </template>
-
 <script>
-import { defineComponent, ref, onMounted } from 'vue';
+import {defineComponent, ref, onMounted} from 'vue';
 import {notification} from "ant-design-vue";
 import axios from "axios";
 import StationSelectView from "@/components/station-select";
 import dayjs from "dayjs";
+import router from "@/router";
 
 export default defineComponent({
   name: "ticket-view",
-  components: {StationSelectView },
+  components: {StationSelectView},
   setup() {
     const visible = ref(false);
     let dailyTrainTicket = ref({
@@ -119,11 +119,11 @@ export default defineComponent({
     let loading = ref(false);
     const params = ref({});
     const columns = [
-    {
-      title: '车次编号',
-      dataIndex: 'trainCode',
-      key: 'trainCode',
-    },
+      {
+        title: '车次编号',
+        dataIndex: 'trainCode',
+        key: 'trainCode',
+      },
       {
         title: '车站',
         dataIndex: 'station',
@@ -155,22 +155,25 @@ export default defineComponent({
         title: '硬卧',
         dataIndex: 'yw',
         key: 'yw',
+      },
+      {
+        title: '操作',
+        dataIndex: 'operation',
+        key: 'operation',
       }
+
     ];
 
 
     const handleQuery = (param) => {
       if(Tool.isEmpty(params.value.date)){
         notification.error({description: "请输入日期"});
-        return;
       }
       if(Tool.isEmpty(params.value.start)){
         notification.error({description: "请输入出发地"});
-        return;
       }
       if(Tool.isEmpty(params.value.end)){
         notification.error({description: "请输入目的地"});
-        return;
       }
       if (!param) {
         param = {
@@ -211,17 +214,22 @@ export default defineComponent({
       });
     };
 
+
     const calDuration = (startTime, endTime) => {
       let diff = dayjs(endTime, 'HH:mm:ss').diff(dayjs(startTime, 'HH:mm:ss'), 'seconds');
       return dayjs('00:00:00', 'HH:mm:ss').second(diff).format('HH:mm:ss');
     };
 
+    const toOrder = (record) => {
+      SessionStorage.set("dailyTrainTicket",record)
+      router.push("/order")
+    }
 
-    onMounted(() => {
-      // handleQuery({
-      //   page: 1,
-      //   size: pagination.value.pageSize
-      // });
+    onMounted(() => {/*
+      handleQuery({
+        page: 1,
+        size: pagination.value.pageSize
+      });*/
     });
 
     return {
@@ -234,7 +242,8 @@ export default defineComponent({
       handleQuery,
       loading,
       params,
-      calDuration
+      calDuration,
+      toOrder
     };
   },
 });
