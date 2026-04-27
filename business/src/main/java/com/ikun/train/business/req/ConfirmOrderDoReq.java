@@ -2,6 +2,7 @@ package com.ikun.train.business.req;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 import java.util.Date;
@@ -13,7 +14,6 @@ public class ConfirmOrderDoReq {
     /**
      * 会员id
      */
-    @NotNull(message = "【会员id】不能为空")
     private Long memberId;
 
 
@@ -52,50 +52,16 @@ public class ConfirmOrderDoReq {
     /**
      * 车票
      */
-    @NotBlank(message = "【车票】不能为空")
+    @NotEmpty(message = "【车票】不能为空")
     private List<ConfirmOrderTicketReq> tickets;
 
 
-
-
-    public Long getMemberId() {
-        return memberId;
+    public @NotEmpty(message = "【车票】不能为空") List<ConfirmOrderTicketReq> getTickets() {
+        return tickets;
     }
 
-    public void setMemberId(Long memberId) {
-        this.memberId = memberId;
-    }
-
-    public Date getDate() {
-        return date;
-    }
-
-    public void setDate(Date date) {
-        this.date = date;
-    }
-
-    public String getTrainCode() {
-        return trainCode;
-    }
-
-    public void setTrainCode(String trainCode) {
-        this.trainCode = trainCode;
-    }
-
-    public String getStart() {
-        return start;
-    }
-
-    public void setStart(String start) {
-        this.start = start;
-    }
-
-    public String getEnd() {
-        return end;
-    }
-
-    public void setEnd(String end) {
-        this.end = end;
+    public void setTickets(@NotEmpty(message = "【车票】不能为空") List<ConfirmOrderTicketReq> tickets) {
+        this.tickets = tickets;
     }
 
     public @NotNull(message = "【余票ID】不能为空") Long getDailyTrainTicketId() {
@@ -106,12 +72,44 @@ public class ConfirmOrderDoReq {
         this.dailyTrainTicketId = dailyTrainTicketId;
     }
 
-    public @NotBlank(message = "【车票】不能为空") List<ConfirmOrderTicketReq> getTickets() {
-        return tickets;
+    public @NotBlank(message = "【到达站】不能为空") String getEnd() {
+        return end;
     }
 
-    public void setTickets(@NotBlank(message = "【车票】不能为空") List<ConfirmOrderTicketReq> tickets) {
-        this.tickets = tickets;
+    public void setEnd(@NotBlank(message = "【到达站】不能为空") String end) {
+        this.end = end;
+    }
+
+    public @NotBlank(message = "【出发站】不能为空") String getStart() {
+        return start;
+    }
+
+    public void setStart(@NotBlank(message = "【出发站】不能为空") String start) {
+        this.start = start;
+    }
+
+    public @NotBlank(message = "【车次编号】不能为空") String getTrainCode() {
+        return trainCode;
+    }
+
+    public void setTrainCode(@NotBlank(message = "【车次编号】不能为空") String trainCode) {
+        this.trainCode = trainCode;
+    }
+
+    public @NotNull(message = "【日期】不能为空") Date getDate() {
+        return date;
+    }
+
+    public void setDate(@NotNull(message = "【日期】不能为空") Date date) {
+        this.date = date;
+    }
+
+    public Long getMemberId() {
+        return memberId;
+    }
+
+    public void setMemberId(Long memberId) {
+        this.memberId = memberId;
     }
 
     @Override
