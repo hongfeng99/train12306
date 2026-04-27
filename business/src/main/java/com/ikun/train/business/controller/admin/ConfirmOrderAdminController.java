@@ -3,7 +3,7 @@ package com.ikun.train.business.controller.admin;
 import com.ikun.train.common.resp.CommonResp;
 import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.business.req.ConfirmOrderQueryReq;
-import com.ikun.train.business.req.ConfirmOrderSaveReq;
+import com.ikun.train.business.req.ConfirmOrderDoReq;
 import com.ikun.train.business.resp.ConfirmOrderQueryResp;
 import com.ikun.train.business.service.ConfirmOrderService;
 import jakarta.annotation.Resource;
@@ -18,7 +18,7 @@ public class ConfirmOrderAdminController {
     private ConfirmOrderService confirmOrderService;
 
     @PostMapping("/save")
-    public CommonResp<Object> register(@Valid @RequestBody ConfirmOrderSaveReq req) {
+    public CommonResp<Object> register(@Valid @RequestBody ConfirmOrderDoReq req) {
         confirmOrderService.save(req);
         return new CommonResp<>();
     }
