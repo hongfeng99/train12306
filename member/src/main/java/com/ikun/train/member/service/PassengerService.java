@@ -80,4 +80,11 @@ public class PassengerService {
         passengerMapper.deleteByPrimaryKey(id);
     }
 
+    public List<PassengerQueryResp> queryMine() {
+        PassengerExample passengerExample = new PassengerExample();
+        passengerExample.setOrderByClause("name asc");
+        passengerExample.createCriteria().andMemberIdEqualTo(LoginMemberContext.getId());
+        List<Passenger> passengerList = passengerMapper.selectByExample(passengerExample);
+        return BeanUtil.copyToList(passengerList,PassengerQueryResp.class);
+    }
 }
