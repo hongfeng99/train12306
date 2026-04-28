@@ -6,13 +6,13 @@ import cn.hutool.core.util.ObjectUtil;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
+import com.ikun.train.common.req.MemberTicketReq;
 import com.ikun.train.common.resp.PageResp;
 import com.ikun.train.common.util.SnowUtil;
 import com.ikun.train.member.domain.Ticket;
 import com.ikun.train.member.domain.TicketExample;
 import com.ikun.train.member.mapper.TicketMapper;
 import com.ikun.train.member.req.TicketQueryReq;
-import com.ikun.train.member.req.TicketSaveReq;
 import com.ikun.train.member.resp.TicketQueryResp;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
@@ -33,7 +33,7 @@ public class TicketService {
     @Autowired
     private PageHelperProperties pageHelperProperties;
 
-    public void save(TicketSaveReq req){
+    public void save(MemberTicketReq req) throws Exception{
 
         DateTime now = DateTime.now();
         Ticket ticket = BeanUtil.copyProperties(req, Ticket.class);
