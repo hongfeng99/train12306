@@ -35,7 +35,7 @@ public class MemberTicketReq {
      */
     @JsonFormat(pattern = "yyyy-MM-dd",timezone = "GMT+8")
     @NotNull(message = "【日期】不能为空")
-    private Date trainDate;
+    private Date date;
 
     /**
      * 车次编号
@@ -53,19 +53,19 @@ public class MemberTicketReq {
      * 排号|01, 02
      */
     @NotBlank(message = "【排号】不能为空")
-    private String seatRow;
+    private String row;
 
     /**
      * 列号|枚举[SeatColEnum]
      */
     @NotBlank(message = "【列号】不能为空")
-    private String seatCol;
+    private String col;
 
     /**
      * 出发站
      */
     @NotBlank(message = "【出发站】不能为空")
-    private String startStation;
+    private String start;
 
     /**
      * 出发时间
@@ -78,7 +78,7 @@ public class MemberTicketReq {
      * 到达站
      */
     @NotBlank(message = "【到达站】不能为空")
-    private String endStation;
+    private String end;
 
     /**
      * 到站时间
@@ -113,19 +113,19 @@ public class MemberTicketReq {
         this.id = id;
     }
 
-    public Long getMemberId() {
+    public @NotNull(message = "【会员id】不能为空") Long getMemberId() {
         return memberId;
     }
 
-    public void setMemberId(Long memberId) {
+    public void setMemberId(@NotNull(message = "【会员id】不能为空") Long memberId) {
         this.memberId = memberId;
     }
 
-    public Long getPassengerId() {
+    public @NotNull(message = "【乘客id】不能为空") Long getPassengerId() {
         return passengerId;
     }
 
-    public void setPassengerId(Long passengerId) {
+    public void setPassengerId(@NotNull(message = "【乘客id】不能为空") Long passengerId) {
         this.passengerId = passengerId;
     }
 
@@ -137,92 +137,84 @@ public class MemberTicketReq {
         this.passengerName = passengerName;
     }
 
-    public Date getTrainDate() {
-        return trainDate;
-    }
-
-    public void setTrainDate(Date trainDate) {
-        this.trainDate = trainDate;
-    }
-
-    public String getTrainCode() {
+    public @NotBlank(message = "【车次编号】不能为空") String getTrainCode() {
         return trainCode;
     }
 
-    public void setTrainCode(String trainCode) {
+    public void setTrainCode(@NotBlank(message = "【车次编号】不能为空") String trainCode) {
         this.trainCode = trainCode;
     }
 
-    public Integer getCarriageIndex() {
+    public @NotNull(message = "【日期】不能为空") Date getDate() {
+        return date;
+    }
+
+    public void setDate(@NotNull(message = "【日期】不能为空") Date date) {
+        this.date = date;
+    }
+
+    public @NotNull(message = "【箱序】不能为空") Integer getCarriageIndex() {
         return carriageIndex;
     }
 
-    public void setCarriageIndex(Integer carriageIndex) {
+    public void setCarriageIndex(@NotNull(message = "【箱序】不能为空") Integer carriageIndex) {
         this.carriageIndex = carriageIndex;
     }
 
-    public String getSeatRow() {
-        return seatRow;
+    public @NotBlank(message = "【排号】不能为空") String getRow() {
+        return row;
     }
 
-    public void setSeatRow(String seatRow) {
-        this.seatRow = seatRow;
+    public void setRow(@NotBlank(message = "【排号】不能为空") String row) {
+        this.row = row;
     }
 
-    public String getSeatCol() {
-        return seatCol;
+    public @NotBlank(message = "【列号】不能为空") String getCol() {
+        return col;
     }
 
-    public void setSeatCol(String seatCol) {
-        this.seatCol = seatCol;
+    public void setCol(@NotBlank(message = "【列号】不能为空") String col) {
+        this.col = col;
     }
 
-    public String getStartStation() {
-        return startStation;
+    public @NotBlank(message = "【出发站】不能为空") String getStart() {
+        return start;
     }
 
-    public void setStartStation(String startStation) {
-        this.startStation = startStation;
+    public void setStart(@NotBlank(message = "【出发站】不能为空") String start) {
+        this.start = start;
     }
 
-    public Date getStartTime() {
+    public @NotNull(message = "【出发时间】不能为空") Date getStartTime() {
         return startTime;
     }
 
-    public void setStartTime(Date startTime) {
+    public void setStartTime(@NotNull(message = "【出发时间】不能为空") Date startTime) {
         this.startTime = startTime;
     }
 
-    public String getEndStation() {
-        return endStation;
+    public @NotBlank(message = "【到达站】不能为空") String getEnd() {
+        return end;
     }
 
-    public void setEndStation(String endStation) {
-        this.endStation = endStation;
+    public void setEnd(@NotBlank(message = "【到达站】不能为空") String end) {
+        this.end = end;
     }
 
-    public Date getEndTime() {
+    public @NotNull(message = "【到站时间】不能为空") Date getEndTime() {
         return endTime;
     }
 
-    public void setEndTime(Date endTime) {
+    public void setEndTime(@NotNull(message = "【到站时间】不能为空") Date endTime) {
         this.endTime = endTime;
     }
 
-    public String getSeatType() {
+    public @NotBlank(message = "【座位类型】不能为空") String getSeatType() {
         return seatType;
     }
 
-    public void setSeatType(String seatType) {
+    public void setSeatType(@NotBlank(message = "【座位类型】不能为空") String seatType) {
         this.seatType = seatType;
-    }
-
-    public Date getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(Date createTime) {
-        this.createTime = createTime;
     }
 
     public Date getUpdateTime() {
@@ -233,29 +225,33 @@ public class MemberTicketReq {
         this.updateTime = updateTime;
     }
 
+    public Date getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(Date createTime) {
+        this.createTime = createTime;
+    }
+
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        sb.append(getClass().getSimpleName());
-        sb.append(" [");
-        sb.append("Hash = ").append(hashCode());
-        sb.append(", id=").append(id);
-        sb.append(", memberId=").append(memberId);
-        sb.append(", passengerId=").append(passengerId);
-        sb.append(", passengerName=").append(passengerName);
-        sb.append(", trainDate=").append(trainDate);
-        sb.append(", trainCode=").append(trainCode);
-        sb.append(", carriageIndex=").append(carriageIndex);
-        sb.append(", seatRow=").append(seatRow);
-        sb.append(", seatCol=").append(seatCol);
-        sb.append(", startStation=").append(startStation);
-        sb.append(", startTime=").append(startTime);
-        sb.append(", endStation=").append(endStation);
-        sb.append(", endTime=").append(endTime);
-        sb.append(", seatType=").append(seatType);
-        sb.append(", createTime=").append(createTime);
-        sb.append(", updateTime=").append(updateTime);
-        sb.append("]");
-        return sb.toString();
+        return "MemberTicketReq{" +
+                "id=" + id +
+                ", memberId=" + memberId +
+                ", passengerId=" + passengerId +
+                ", passengerName='" + passengerName + '\'' +
+                ", date=" + date +
+                ", trainCode='" + trainCode + '\'' +
+                ", carriageIndex=" + carriageIndex +
+                ", row='" + row + '\'' +
+                ", col='" + col + '\'' +
+                ", start='" + start + '\'' +
+                ", startTime=" + startTime +
+                ", end='" + end + '\'' +
+                ", endTime=" + endTime +
+                ", seatType='" + seatType + '\'' +
+                ", createTime=" + createTime +
+                ", updateTime=" + updateTime +
+                '}';
     }
 }
