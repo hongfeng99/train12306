@@ -19,7 +19,7 @@ public class TestController {
     public String hello() {
         String businessHello = businessFeign.hello1();
         LOG.info(businessHello);
-        return "helloBatch";
+        return "Hello world! Batch !" + businessHello;
     }
 
 
