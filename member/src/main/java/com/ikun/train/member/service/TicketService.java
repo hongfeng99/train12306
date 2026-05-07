@@ -14,6 +14,7 @@ import com.ikun.train.member.domain.TicketExample;
 import com.ikun.train.member.mapper.TicketMapper;
 import com.ikun.train.member.req.TicketQueryReq;
 import com.ikun.train.member.resp.TicketQueryResp;
+import io.seata.core.context.RootContext;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -34,14 +35,10 @@ public class TicketService {
     private PageHelperProperties pageHelperProperties;
 
     public void save(MemberTicketReq req) throws Exception{
+        LOG.info("seata全局事务ID save: {}", RootContext.getXID());
 
         DateTime now = DateTime.now();
         Ticket ticket = BeanUtil.copyProperties(req, Ticket.class);
-        ticket.setTrainDate(req.getDate());
-        ticket.setSeatRow(req.getRow());
-        ticket.setSeatCol(req.getCol());
-        ticket.setStartStation(req.getStart());
-        ticket.setEndStation(req.getEnd());
 
         if(ObjectUtil.isNull(req.getId())){
             ticket.setId(SnowUtil.getSnowflakeNextId());
@@ -51,7 +48,12 @@ public class TicketService {
         }else {
             ticket.setUpdateTime(now);
             ticketMapper.updateByPrimaryKeySelective(ticket);
+
         }
+        // 模拟被调用方出现异常
+        // if (1 == 1) {
+        //     throw new Exception("测试异常11");
+        // }
     }
 
     public PageResp<TicketQueryResp>  queryList(TicketQueryReq req) {
@@ -73,16 +75,6 @@ public class TicketService {
 
         List<TicketQueryResp> list = BeanUtil.copyToList(ticketList, TicketQueryResp.class);
 
-        for (int i = 0; i < ticketList.size(); i++) {
-            Ticket ticket = ticketList.get(i);
-            TicketQueryResp resp = list.get(i);
-
-            resp.setTrainDate(ticket.getTrainDate());
-            resp.setSeatRow(ticket.getSeatRow());
-            resp.setSeatCol(ticket.getSeatCol());
-            resp.setStartStation(ticket.getStartStation());
-            resp.setEndStation(ticket.getEndStation());
-        }
 
         PageResp<TicketQueryResp> pageResp = new PageResp<>();
         pageResp.setTotal(pageInfo.getTotal());
