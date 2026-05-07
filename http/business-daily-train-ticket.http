@@ -1,0 +1,5 @@
+GET http://localhost:8000/business/admin/daily-train-ticket/query-list
+    ?page=1&size=5&trainCode=T110 & start=南京 & end = 北京
+Accept: application/json
+
+###
