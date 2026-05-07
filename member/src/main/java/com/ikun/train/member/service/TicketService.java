@@ -37,6 +37,12 @@ public class TicketService {
 
         DateTime now = DateTime.now();
         Ticket ticket = BeanUtil.copyProperties(req, Ticket.class);
+        ticket.setTrainDate(req.getDate());
+        ticket.setSeatRow(req.getRow());
+        ticket.setSeatCol(req.getCol());
+        ticket.setStartStation(req.getStart());
+        ticket.setEndStation(req.getEnd());
+
         if(ObjectUtil.isNull(req.getId())){
             ticket.setId(SnowUtil.getSnowflakeNextId());
             ticket.setCreateTime(now);
@@ -66,6 +72,17 @@ public class TicketService {
         LOG.info("总页数：{}", pageInfo.getPages());
 
         List<TicketQueryResp> list = BeanUtil.copyToList(ticketList, TicketQueryResp.class);
+
+        for (int i = 0; i < ticketList.size(); i++) {
+            Ticket ticket = ticketList.get(i);
+            TicketQueryResp resp = list.get(i);
+
+            resp.setTrainDate(ticket.getTrainDate());
+            resp.setSeatRow(ticket.getSeatRow());
+            resp.setSeatCol(ticket.getSeatCol());
+            resp.setStartStation(ticket.getStartStation());
+            resp.setEndStation(ticket.getEndStation());
+        }
 
         PageResp<TicketQueryResp> pageResp = new PageResp<>();
         pageResp.setTotal(pageInfo.getTotal());
