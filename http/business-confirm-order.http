@@ -1,0 +1,20 @@
+POST http://localhost:8000/business/confirm-order/do
+Content-Type: application/json
+token: eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYmYiOjE3ODEzODE4MzQsIm1vYmlsZSI6IjEzOTY2Njk5OTk5IiwiaWQiOjIwMzg0OTExOTc0OTU5NzE4NDAsImV4cCI6MTc4MTQ2ODIzNCwiaWF0IjoxNzgxMzgxODM0fQ.yc5a4Pr918z2j76S1g7QNYlLHz4c7A9TzyJaJCav3F4
+
+{
+    "dailyTrainTicketId":1987734406416175104,
+    "date":1781366400000,
+    "end":"南京",
+    "start":"上海",
+    "tickets": [{
+    "passengerId":2048688884405112832,
+    "passengerIdCard":"1",
+    "passengerName":"蔡徐坤",
+    "passengerType":"1",
+    "seatTypeCode":"1"
+    }],
+    "trainCode":"T110"
+}
+###
+

@@ -11,22 +11,21 @@ import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import com.github.pagehelper.autoconfigure.PageHelperProperties;
 import com.ikun.train.business.domain.DailyTrain;
+import com.ikun.train.business.domain.DailyTrainTicket;
+import com.ikun.train.business.domain.DailyTrainTicketExample;
 import com.ikun.train.business.domain.TrainStation;
 import com.ikun.train.business.enums.SeatTypeEnum;
 import com.ikun.train.business.enums.TrainTypeEnum;
-import com.ikun.train.common.resp.PageResp;
-import com.ikun.train.common.util.SnowUtil;
-import com.ikun.train.business.domain.DailyTrainTicket;
-import com.ikun.train.business.domain.DailyTrainTicketExample;
 import com.ikun.train.business.mapper.DailyTrainTicketMapper;
 import com.ikun.train.business.req.DailyTrainTicketQueryReq;
 import com.ikun.train.business.req.DailyTrainTicketSaveReq;
 import com.ikun.train.business.resp.DailyTrainTicketQueryResp;
+import com.ikun.train.common.resp.PageResp;
+import com.ikun.train.common.util.SnowUtil;
 import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -68,7 +67,7 @@ public class DailyTrainTicketService {
         }
     }
 
-    @Cacheable(value = "DailyTrainTicketService.queryList")
+//    @Cacheable(value = "DailyTrainTicketService.queryList")
     public PageResp<DailyTrainTicketQueryResp>  queryList(DailyTrainTicketQueryReq req) {
         DailyTrainTicketExample dailyTrainTicketExample = new DailyTrainTicketExample();
         dailyTrainTicketExample.setOrderByClause("id desc");
