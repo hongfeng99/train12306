@@ -68,7 +68,7 @@ public class SkTokenService {
         int seatCount = dailyTrainSeatService.countSeat(date, trainCode);
         LOG.info("车次【{}】座位数: {}", trainCode, seatCount);
 
-        long stationCount = dailyTrainStationService.countByTrainCode(trainCode);
+        long stationCount = dailyTrainStationService.countByTrainCode(date,trainCode);
         LOG.info("车次【{}】到站数: {}", trainCode, stationCount);
 
         // 需要根据实际卖票比例来定，一趟火车最多可以卖（seatCount * stationCount）张火车票
